@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
+import { getAccessToken } from "@/app/api/artists/[id]/infos/route";
 import { LastfmError, mapLastfmError } from "@/lib/lastfm/errors";
 import { computeCheckedGenres, looksLikeGenre, mapWithLimit } from "@/lib/lastfm/genres";
 import {
@@ -162,6 +163,25 @@ export async function getTrackCover(artist: string, track: string): Promise<stri
     } catch (err) {
         if (err instanceof LastfmError && err.code === "USER_NOT_FOUND") return null;
         throw err;
+    }
+}
+
+export async function getSpotifyArtistPicture(artist: string): Promise<string | null | undefined> {
+    try {
+        const token = await getAccessToken();
+        const url = new URL("https://api.spotify.com/v1/search");
+        url.search = new URLSearchParams({ q: artist, type: "artist", limit: "5" }).toString();
+        const response = await fetch(url, {
+            headers: { Authorization: `Bearer ${token}` },
+            signal: AbortSignal.timeout(6000),
+            cache: "no-store",
+        });
+        // 429 (limite de pedidos), 401 (token expirado) e outros erros: falha passageira
+        if (!response.ok) return undefined;
+        const body = await response.json();
+        return body?.artists?.items?.[0]?.images?.[0]?.url ?? null;
+    } catch {
+        return undefined;
     }
 }
 

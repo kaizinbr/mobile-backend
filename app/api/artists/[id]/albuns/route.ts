@@ -1,38 +1,9 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { NextResponse } from "next/server";
-import { customAlphabet } from "nanoid";
 import axios from "axios";
 import { cookies } from "next/headers";
 
-const getAccessToken = async () => {
-    const authorization = Buffer.from(
-        `${process.env.SPOTIFY_CLIENT_ID ?? ""}:${
-            process.env.SPOTIFY_CLIENT_SECRET ?? ""
-        }`,
-    ).toString("base64");
-    const data = new URLSearchParams();
-    data.append("grant_type", "client_credentials");
-
-    const response = await axios.post(
-        "https://accounts.spotify.com/api/token",
-        data,
-        {
-            headers: {
-                Authorization: `Basic ${authorization}`,
-                "Content-Type": "application/x-www-form-urlencoded",
-            },
-        },
-    );
-    // console.log(response.data);
-
-    (await cookies()).set("spotify_token", response.data.access_token, {
-        path: "/",
-        maxAge: 3600,
-        sameSite: "lax",
-    });
-
-    return response.data.access_token;
-};
+import { getAccessToken } from "@/app/api/artists/[id]/infos/route";
 
 export async function GET(
     request: Request,
@@ -49,7 +20,7 @@ export async function GET(
         console.log(id);
 
         const url = new URL(request.url);
-        const offset = url.searchParams.get("offset") || "0"; 
+        const offset = (pageNumber - 1) * 50; 
         const limit = url.searchParams.get("limit") || "50"; 
 
         const cookieStore = await cookies();

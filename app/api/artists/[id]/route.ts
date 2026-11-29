@@ -4,35 +4,7 @@ import { cookies } from "next/headers";
 
 import { getArtistLastfmInfo } from "@/app/api/artists/[id]/infos/route";
 
-const getAccessToken = async () => {
-    const authorization = Buffer.from(
-        `${process.env.SPOTIFY_CLIENT_ID ?? ""}:${
-            process.env.SPOTIFY_CLIENT_SECRET ?? ""
-        }`,
-    ).toString("base64");
-    const data = new URLSearchParams();
-    data.append("grant_type", "client_credentials");
-
-    const response = await axios.post(
-        "https://accounts.spotify.com/api/token",
-        data,
-        {
-            headers: {
-                Authorization: `Basic ${authorization}`,
-                "Content-Type": "application/x-www-form-urlencoded",
-            },
-        },
-    );
-    // console.log(response.data);
-
-    (await cookies()).set("spotify_token", response.data.access_token, {
-        path: "/",
-        maxAge: 3600,
-        sameSite: "lax",
-    });
-
-    return response.data.access_token;
-};
+import { getAccessToken } from "@/app/api/artists/[id]/infos/route";
 
 export async function GET(
     request: Request,

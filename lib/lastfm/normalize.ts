@@ -97,9 +97,10 @@ export function normalizeTrackCover(raw: any): string | null {
 
 /** Capa do álbum mais popular do artista que tiver imagem de verdade (artist.getTopAlbums). */
 export function normalizeArtistCover(raw: any): string | null {
-    for (const album of toArray(raw?.topalbums?.album)) {
-        const url = pickImage(album?.image);
+    console.log("normalizeArtistCover", raw.artist.image);
+
+    const url = pickImage(raw.artist?.image);
+    console.log("normalizeArtistCover", url);
         if (url) return url;
-    }
     return null;
 }
