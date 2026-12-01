@@ -20,15 +20,7 @@ export async function GET(
         take: COMMENTS_PER_PAGE,
         ...(cursor && { skip: 1, cursor: { id: cursor } }),
         include: {
-            Profile: {
-                select: {
-                    id: true,
-                    username: true,
-                    name: true,
-                    avatar_url: true,
-                    verified: true,
-                },
-            },
+            Profile: true,
 
             _count: {
                 select: { other_Comment: true, CommentLike: true },

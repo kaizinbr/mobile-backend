@@ -32,7 +32,6 @@ export async function POST(
         const pass = await auth.api.setPassword({
             body: {
                 newPassword: new_password,
-                // newPassword: "new-password",
             },
             headers: await headers() // headers containing the user's session token
         });
