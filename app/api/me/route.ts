@@ -26,9 +26,7 @@ export async function GET(request: Request) {
                 { status: 404 },
             );
         }
-
-        // console.log("profile fetched", profile);
-
+        
         return NextResponse.json(profile, { status: 200 });
     } catch (err) {
         console.error("fetch error", err);

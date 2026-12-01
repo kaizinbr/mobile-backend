@@ -3,9 +3,9 @@ import { LastfmError } from "@/lib/lastfm/errors";
 import type { LastfmErrorCode } from "@/lib/lastfm/types";
 
 /** Username do Last.fm da pessoa, a partir do username do app. Null se não existir ou não tiver Last.fm. */
-export async function findLastfmUsername(username: string): Promise<string | null> {
+export async function findLastfmUsername(id: string): Promise<string | null> {
     const profile = await prisma.profile.findFirst({
-        where: { lowername: username.toLowerCase() },
+        where: { id: id },
         select: { lastfm_username: true },
     });
     return profile?.lastfm_username ?? null;
