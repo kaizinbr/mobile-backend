@@ -67,7 +67,8 @@ export const ModelName = {
   Wishlist: 'Wishlist',
   Legacy_Account: 'Legacy_Account',
   User: 'User',
-  CommentLike: 'CommentLike'
+  CommentLike: 'CommentLike',
+  AccountToUser: 'AccountToUser'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -153,7 +154,8 @@ export const ProfileScalarFieldEnum = {
   lyrics: 'lyrics',
   lastfm_username: 'lastfm_username',
   pushToken: 'pushToken',
-  pushTokenUpdatedAt: 'pushTokenUpdatedAt'
+  pushTokenUpdatedAt: 'pushTokenUpdatedAt',
+  banner_url: 'banner_url'
 } as const
 
 export type ProfileScalarFieldEnum = (typeof ProfileScalarFieldEnum)[keyof typeof ProfileScalarFieldEnum]
@@ -322,6 +324,14 @@ export const CommentLikeScalarFieldEnum = {
 } as const
 
 export type CommentLikeScalarFieldEnum = (typeof CommentLikeScalarFieldEnum)[keyof typeof CommentLikeScalarFieldEnum]
+
+
+export const AccountToUserScalarFieldEnum = {
+  A: 'A',
+  B: 'B'
+} as const
+
+export type AccountToUserScalarFieldEnum = (typeof AccountToUserScalarFieldEnum)[keyof typeof AccountToUserScalarFieldEnum]
 
 
 export const SortOrder = {

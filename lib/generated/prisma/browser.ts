@@ -102,3 +102,8 @@ export type User = Prisma.UserModel
  * 
  */
 export type CommentLike = Prisma.CommentLikeModel
+/**
+ * Model AccountToUser
+ * 
+ */
+export type AccountToUser = Prisma.AccountToUserModel

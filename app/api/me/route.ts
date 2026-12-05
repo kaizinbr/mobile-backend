@@ -47,9 +47,11 @@ export async function PUT(request: NextRequest) {
         bio,
         pronouns,
         avatar,
+        banner,
         albuns,
         artists,
         lyrics,
+        lastfm_username
     } = await request.json();
     // console.log("update request", {
     //     username,
@@ -91,6 +93,7 @@ export async function PUT(request: NextRequest) {
                 lowername: username.toLowerCase(),
                 site: site || null,
                 lastfm_username: lastfm || null,
+                banner_url: banner || null,
                 avatar_url: avatar || null,
                 name: name || null,
                 bio: bio || null,

@@ -41,6 +41,7 @@ export type ProfileMinAggregateOutputType = {
   lastfm_username: string | null
   pushToken: string | null
   pushTokenUpdatedAt: Date | null
+  banner_url: string | null
 }
 
 export type ProfileMaxAggregateOutputType = {
@@ -60,6 +61,7 @@ export type ProfileMaxAggregateOutputType = {
   lastfm_username: string | null
   pushToken: string | null
   pushTokenUpdatedAt: Date | null
+  banner_url: string | null
 }
 
 export type ProfileCountAggregateOutputType = {
@@ -83,6 +85,7 @@ export type ProfileCountAggregateOutputType = {
   lastfm_username: number
   pushToken: number
   pushTokenUpdatedAt: number
+  banner_url: number
   _all: number
 }
 
@@ -104,6 +107,7 @@ export type ProfileMinAggregateInputType = {
   lastfm_username?: true
   pushToken?: true
   pushTokenUpdatedAt?: true
+  banner_url?: true
 }
 
 export type ProfileMaxAggregateInputType = {
@@ -123,6 +127,7 @@ export type ProfileMaxAggregateInputType = {
   lastfm_username?: true
   pushToken?: true
   pushTokenUpdatedAt?: true
+  banner_url?: true
 }
 
 export type ProfileCountAggregateInputType = {
@@ -146,6 +151,7 @@ export type ProfileCountAggregateInputType = {
   lastfm_username?: true
   pushToken?: true
   pushTokenUpdatedAt?: true
+  banner_url?: true
   _all?: true
 }
 
@@ -242,6 +248,7 @@ export type ProfileGroupByOutputType = {
   lastfm_username: string | null
   pushToken: string | null
   pushTokenUpdatedAt: Date | null
+  banner_url: string | null
   _count: ProfileCountAggregateOutputType | null
   _min: ProfileMinAggregateOutputType | null
   _max: ProfileMaxAggregateOutputType | null
@@ -286,6 +293,7 @@ export type ProfileWhereInput = {
   lastfm_username?: Prisma.StringNullableFilter<"Profile"> | string | null
   pushToken?: Prisma.StringNullableFilter<"Profile"> | string | null
   pushTokenUpdatedAt?: Prisma.DateTimeNullableFilter<"Profile"> | Date | string | null
+  banner_url?: Prisma.StringNullableFilter<"Profile"> | string | null
   Comment?: Prisma.CommentListRelationFilter
   CommentLike?: Prisma.CommentLikeListRelationFilter
   Follow_Follow_followed_idToProfile?: Prisma.FollowListRelationFilter
@@ -319,6 +327,7 @@ export type ProfileOrderByWithRelationInput = {
   lastfm_username?: Prisma.SortOrderInput | Prisma.SortOrder
   pushToken?: Prisma.SortOrderInput | Prisma.SortOrder
   pushTokenUpdatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  banner_url?: Prisma.SortOrderInput | Prisma.SortOrder
   Comment?: Prisma.CommentOrderByRelationAggregateInput
   CommentLike?: Prisma.CommentLikeOrderByRelationAggregateInput
   Follow_Follow_followed_idToProfile?: Prisma.FollowOrderByRelationAggregateInput
@@ -355,6 +364,7 @@ export type ProfileWhereUniqueInput = Prisma.AtLeast<{
   lastfm_username?: Prisma.StringNullableFilter<"Profile"> | string | null
   pushToken?: Prisma.StringNullableFilter<"Profile"> | string | null
   pushTokenUpdatedAt?: Prisma.DateTimeNullableFilter<"Profile"> | Date | string | null
+  banner_url?: Prisma.StringNullableFilter<"Profile"> | string | null
   Comment?: Prisma.CommentListRelationFilter
   CommentLike?: Prisma.CommentLikeListRelationFilter
   Follow_Follow_followed_idToProfile?: Prisma.FollowListRelationFilter
@@ -388,6 +398,7 @@ export type ProfileOrderByWithAggregationInput = {
   lastfm_username?: Prisma.SortOrderInput | Prisma.SortOrder
   pushToken?: Prisma.SortOrderInput | Prisma.SortOrder
   pushTokenUpdatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  banner_url?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ProfileCountOrderByAggregateInput
   _max?: Prisma.ProfileMaxOrderByAggregateInput
   _min?: Prisma.ProfileMinOrderByAggregateInput
@@ -417,6 +428,7 @@ export type ProfileScalarWhereWithAggregatesInput = {
   lastfm_username?: Prisma.StringNullableWithAggregatesFilter<"Profile"> | string | null
   pushToken?: Prisma.StringNullableWithAggregatesFilter<"Profile"> | string | null
   pushTokenUpdatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Profile"> | Date | string | null
+  banner_url?: Prisma.StringNullableWithAggregatesFilter<"Profile"> | string | null
 }
 
 export type ProfileCreateInput = {
@@ -439,6 +451,7 @@ export type ProfileCreateInput = {
   lastfm_username?: string | null
   pushToken?: string | null
   pushTokenUpdatedAt?: Date | string | null
+  banner_url?: string | null
   Comment?: Prisma.CommentCreateNestedManyWithoutProfileInput
   CommentLike?: Prisma.CommentLikeCreateNestedManyWithoutProfileInput
   Follow_Follow_followed_idToProfile?: Prisma.FollowCreateNestedManyWithoutProfile_Follow_followed_idToProfileInput
@@ -472,6 +485,7 @@ export type ProfileUncheckedCreateInput = {
   lastfm_username?: string | null
   pushToken?: string | null
   pushTokenUpdatedAt?: Date | string | null
+  banner_url?: string | null
   Comment?: Prisma.CommentUncheckedCreateNestedManyWithoutProfileInput
   CommentLike?: Prisma.CommentLikeUncheckedCreateNestedManyWithoutProfileInput
   Follow_Follow_followed_idToProfile?: Prisma.FollowUncheckedCreateNestedManyWithoutProfile_Follow_followed_idToProfileInput
@@ -503,6 +517,7 @@ export type ProfileUpdateInput = {
   lastfm_username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushTokenUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  banner_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   Comment?: Prisma.CommentUpdateManyWithoutProfileNestedInput
   CommentLike?: Prisma.CommentLikeUpdateManyWithoutProfileNestedInput
   Follow_Follow_followed_idToProfile?: Prisma.FollowUpdateManyWithoutProfile_Follow_followed_idToProfileNestedInput
@@ -536,6 +551,7 @@ export type ProfileUncheckedUpdateInput = {
   lastfm_username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushTokenUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  banner_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   Comment?: Prisma.CommentUncheckedUpdateManyWithoutProfileNestedInput
   CommentLike?: Prisma.CommentLikeUncheckedUpdateManyWithoutProfileNestedInput
   Follow_Follow_followed_idToProfile?: Prisma.FollowUncheckedUpdateManyWithoutProfile_Follow_followed_idToProfileNestedInput
@@ -568,6 +584,7 @@ export type ProfileCreateManyInput = {
   lastfm_username?: string | null
   pushToken?: string | null
   pushTokenUpdatedAt?: Date | string | null
+  banner_url?: string | null
 }
 
 export type ProfileUpdateManyMutationInput = {
@@ -590,6 +607,7 @@ export type ProfileUpdateManyMutationInput = {
   lastfm_username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushTokenUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  banner_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ProfileUncheckedUpdateManyInput = {
@@ -613,6 +631,7 @@ export type ProfileUncheckedUpdateManyInput = {
   lastfm_username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushTokenUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  banner_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ProfileScalarRelationFilter = {
@@ -641,6 +660,7 @@ export type ProfileCountOrderByAggregateInput = {
   lastfm_username?: Prisma.SortOrder
   pushToken?: Prisma.SortOrder
   pushTokenUpdatedAt?: Prisma.SortOrder
+  banner_url?: Prisma.SortOrder
 }
 
 export type ProfileMaxOrderByAggregateInput = {
@@ -660,6 +680,7 @@ export type ProfileMaxOrderByAggregateInput = {
   lastfm_username?: Prisma.SortOrder
   pushToken?: Prisma.SortOrder
   pushTokenUpdatedAt?: Prisma.SortOrder
+  banner_url?: Prisma.SortOrder
 }
 
 export type ProfileMinOrderByAggregateInput = {
@@ -679,6 +700,7 @@ export type ProfileMinOrderByAggregateInput = {
   lastfm_username?: Prisma.SortOrder
   pushToken?: Prisma.SortOrder
   pushTokenUpdatedAt?: Prisma.SortOrder
+  banner_url?: Prisma.SortOrder
 }
 
 export type ProfileNullableScalarRelationFilter = {
@@ -866,6 +888,7 @@ export type ProfileCreateWithoutCommentInput = {
   lastfm_username?: string | null
   pushToken?: string | null
   pushTokenUpdatedAt?: Date | string | null
+  banner_url?: string | null
   CommentLike?: Prisma.CommentLikeCreateNestedManyWithoutProfileInput
   Follow_Follow_followed_idToProfile?: Prisma.FollowCreateNestedManyWithoutProfile_Follow_followed_idToProfileInput
   Follow_Follow_follower_idToProfile?: Prisma.FollowCreateNestedManyWithoutProfile_Follow_follower_idToProfileInput
@@ -898,6 +921,7 @@ export type ProfileUncheckedCreateWithoutCommentInput = {
   lastfm_username?: string | null
   pushToken?: string | null
   pushTokenUpdatedAt?: Date | string | null
+  banner_url?: string | null
   CommentLike?: Prisma.CommentLikeUncheckedCreateNestedManyWithoutProfileInput
   Follow_Follow_followed_idToProfile?: Prisma.FollowUncheckedCreateNestedManyWithoutProfile_Follow_followed_idToProfileInput
   Follow_Follow_follower_idToProfile?: Prisma.FollowUncheckedCreateNestedManyWithoutProfile_Follow_follower_idToProfileInput
@@ -944,6 +968,7 @@ export type ProfileUpdateWithoutCommentInput = {
   lastfm_username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushTokenUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  banner_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   CommentLike?: Prisma.CommentLikeUpdateManyWithoutProfileNestedInput
   Follow_Follow_followed_idToProfile?: Prisma.FollowUpdateManyWithoutProfile_Follow_followed_idToProfileNestedInput
   Follow_Follow_follower_idToProfile?: Prisma.FollowUpdateManyWithoutProfile_Follow_follower_idToProfileNestedInput
@@ -976,6 +1001,7 @@ export type ProfileUncheckedUpdateWithoutCommentInput = {
   lastfm_username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushTokenUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  banner_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   CommentLike?: Prisma.CommentLikeUncheckedUpdateManyWithoutProfileNestedInput
   Follow_Follow_followed_idToProfile?: Prisma.FollowUncheckedUpdateManyWithoutProfile_Follow_followed_idToProfileNestedInput
   Follow_Follow_follower_idToProfile?: Prisma.FollowUncheckedUpdateManyWithoutProfile_Follow_follower_idToProfileNestedInput
@@ -1006,6 +1032,7 @@ export type ProfileCreateWithoutFollow_Follow_followed_idToProfileInput = {
   lastfm_username?: string | null
   pushToken?: string | null
   pushTokenUpdatedAt?: Date | string | null
+  banner_url?: string | null
   Comment?: Prisma.CommentCreateNestedManyWithoutProfileInput
   CommentLike?: Prisma.CommentLikeCreateNestedManyWithoutProfileInput
   Follow_Follow_follower_idToProfile?: Prisma.FollowCreateNestedManyWithoutProfile_Follow_follower_idToProfileInput
@@ -1038,6 +1065,7 @@ export type ProfileUncheckedCreateWithoutFollow_Follow_followed_idToProfileInput
   lastfm_username?: string | null
   pushToken?: string | null
   pushTokenUpdatedAt?: Date | string | null
+  banner_url?: string | null
   Comment?: Prisma.CommentUncheckedCreateNestedManyWithoutProfileInput
   CommentLike?: Prisma.CommentLikeUncheckedCreateNestedManyWithoutProfileInput
   Follow_Follow_follower_idToProfile?: Prisma.FollowUncheckedCreateNestedManyWithoutProfile_Follow_follower_idToProfileInput
@@ -1073,6 +1101,7 @@ export type ProfileCreateWithoutFollow_Follow_follower_idToProfileInput = {
   lastfm_username?: string | null
   pushToken?: string | null
   pushTokenUpdatedAt?: Date | string | null
+  banner_url?: string | null
   Comment?: Prisma.CommentCreateNestedManyWithoutProfileInput
   CommentLike?: Prisma.CommentLikeCreateNestedManyWithoutProfileInput
   Follow_Follow_followed_idToProfile?: Prisma.FollowCreateNestedManyWithoutProfile_Follow_followed_idToProfileInput
@@ -1105,6 +1134,7 @@ export type ProfileUncheckedCreateWithoutFollow_Follow_follower_idToProfileInput
   lastfm_username?: string | null
   pushToken?: string | null
   pushTokenUpdatedAt?: Date | string | null
+  banner_url?: string | null
   Comment?: Prisma.CommentUncheckedCreateNestedManyWithoutProfileInput
   CommentLike?: Prisma.CommentLikeUncheckedCreateNestedManyWithoutProfileInput
   Follow_Follow_followed_idToProfile?: Prisma.FollowUncheckedCreateNestedManyWithoutProfile_Follow_followed_idToProfileInput
@@ -1151,6 +1181,7 @@ export type ProfileUpdateWithoutFollow_Follow_followed_idToProfileInput = {
   lastfm_username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushTokenUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  banner_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   Comment?: Prisma.CommentUpdateManyWithoutProfileNestedInput
   CommentLike?: Prisma.CommentLikeUpdateManyWithoutProfileNestedInput
   Follow_Follow_follower_idToProfile?: Prisma.FollowUpdateManyWithoutProfile_Follow_follower_idToProfileNestedInput
@@ -1183,6 +1214,7 @@ export type ProfileUncheckedUpdateWithoutFollow_Follow_followed_idToProfileInput
   lastfm_username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushTokenUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  banner_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   Comment?: Prisma.CommentUncheckedUpdateManyWithoutProfileNestedInput
   CommentLike?: Prisma.CommentLikeUncheckedUpdateManyWithoutProfileNestedInput
   Follow_Follow_follower_idToProfile?: Prisma.FollowUncheckedUpdateManyWithoutProfile_Follow_follower_idToProfileNestedInput
@@ -1224,6 +1256,7 @@ export type ProfileUpdateWithoutFollow_Follow_follower_idToProfileInput = {
   lastfm_username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushTokenUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  banner_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   Comment?: Prisma.CommentUpdateManyWithoutProfileNestedInput
   CommentLike?: Prisma.CommentLikeUpdateManyWithoutProfileNestedInput
   Follow_Follow_followed_idToProfile?: Prisma.FollowUpdateManyWithoutProfile_Follow_followed_idToProfileNestedInput
@@ -1256,6 +1289,7 @@ export type ProfileUncheckedUpdateWithoutFollow_Follow_follower_idToProfileInput
   lastfm_username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushTokenUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  banner_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   Comment?: Prisma.CommentUncheckedUpdateManyWithoutProfileNestedInput
   CommentLike?: Prisma.CommentLikeUncheckedUpdateManyWithoutProfileNestedInput
   Follow_Follow_followed_idToProfile?: Prisma.FollowUncheckedUpdateManyWithoutProfile_Follow_followed_idToProfileNestedInput
@@ -1286,6 +1320,7 @@ export type ProfileCreateWithoutLikeInput = {
   lastfm_username?: string | null
   pushToken?: string | null
   pushTokenUpdatedAt?: Date | string | null
+  banner_url?: string | null
   Comment?: Prisma.CommentCreateNestedManyWithoutProfileInput
   CommentLike?: Prisma.CommentLikeCreateNestedManyWithoutProfileInput
   Follow_Follow_followed_idToProfile?: Prisma.FollowCreateNestedManyWithoutProfile_Follow_followed_idToProfileInput
@@ -1318,6 +1353,7 @@ export type ProfileUncheckedCreateWithoutLikeInput = {
   lastfm_username?: string | null
   pushToken?: string | null
   pushTokenUpdatedAt?: Date | string | null
+  banner_url?: string | null
   Comment?: Prisma.CommentUncheckedCreateNestedManyWithoutProfileInput
   CommentLike?: Prisma.CommentLikeUncheckedCreateNestedManyWithoutProfileInput
   Follow_Follow_followed_idToProfile?: Prisma.FollowUncheckedCreateNestedManyWithoutProfile_Follow_followed_idToProfileInput
@@ -1364,6 +1400,7 @@ export type ProfileUpdateWithoutLikeInput = {
   lastfm_username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushTokenUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  banner_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   Comment?: Prisma.CommentUpdateManyWithoutProfileNestedInput
   CommentLike?: Prisma.CommentLikeUpdateManyWithoutProfileNestedInput
   Follow_Follow_followed_idToProfile?: Prisma.FollowUpdateManyWithoutProfile_Follow_followed_idToProfileNestedInput
@@ -1396,6 +1433,7 @@ export type ProfileUncheckedUpdateWithoutLikeInput = {
   lastfm_username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushTokenUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  banner_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   Comment?: Prisma.CommentUncheckedUpdateManyWithoutProfileNestedInput
   CommentLike?: Prisma.CommentLikeUncheckedUpdateManyWithoutProfileNestedInput
   Follow_Follow_followed_idToProfile?: Prisma.FollowUncheckedUpdateManyWithoutProfile_Follow_followed_idToProfileNestedInput
@@ -1426,6 +1464,7 @@ export type ProfileCreateWithoutNotification_Notification_sender_idToProfileInpu
   lastfm_username?: string | null
   pushToken?: string | null
   pushTokenUpdatedAt?: Date | string | null
+  banner_url?: string | null
   Comment?: Prisma.CommentCreateNestedManyWithoutProfileInput
   CommentLike?: Prisma.CommentLikeCreateNestedManyWithoutProfileInput
   Follow_Follow_followed_idToProfile?: Prisma.FollowCreateNestedManyWithoutProfile_Follow_followed_idToProfileInput
@@ -1458,6 +1497,7 @@ export type ProfileUncheckedCreateWithoutNotification_Notification_sender_idToPr
   lastfm_username?: string | null
   pushToken?: string | null
   pushTokenUpdatedAt?: Date | string | null
+  banner_url?: string | null
   Comment?: Prisma.CommentUncheckedCreateNestedManyWithoutProfileInput
   CommentLike?: Prisma.CommentLikeUncheckedCreateNestedManyWithoutProfileInput
   Follow_Follow_followed_idToProfile?: Prisma.FollowUncheckedCreateNestedManyWithoutProfile_Follow_followed_idToProfileInput
@@ -1493,6 +1533,7 @@ export type ProfileCreateWithoutNotification_Notification_user_idToProfileInput 
   lastfm_username?: string | null
   pushToken?: string | null
   pushTokenUpdatedAt?: Date | string | null
+  banner_url?: string | null
   Comment?: Prisma.CommentCreateNestedManyWithoutProfileInput
   CommentLike?: Prisma.CommentLikeCreateNestedManyWithoutProfileInput
   Follow_Follow_followed_idToProfile?: Prisma.FollowCreateNestedManyWithoutProfile_Follow_followed_idToProfileInput
@@ -1525,6 +1566,7 @@ export type ProfileUncheckedCreateWithoutNotification_Notification_user_idToProf
   lastfm_username?: string | null
   pushToken?: string | null
   pushTokenUpdatedAt?: Date | string | null
+  banner_url?: string | null
   Comment?: Prisma.CommentUncheckedCreateNestedManyWithoutProfileInput
   CommentLike?: Prisma.CommentLikeUncheckedCreateNestedManyWithoutProfileInput
   Follow_Follow_followed_idToProfile?: Prisma.FollowUncheckedCreateNestedManyWithoutProfile_Follow_followed_idToProfileInput
@@ -1571,6 +1613,7 @@ export type ProfileUpdateWithoutNotification_Notification_sender_idToProfileInpu
   lastfm_username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushTokenUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  banner_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   Comment?: Prisma.CommentUpdateManyWithoutProfileNestedInput
   CommentLike?: Prisma.CommentLikeUpdateManyWithoutProfileNestedInput
   Follow_Follow_followed_idToProfile?: Prisma.FollowUpdateManyWithoutProfile_Follow_followed_idToProfileNestedInput
@@ -1603,6 +1646,7 @@ export type ProfileUncheckedUpdateWithoutNotification_Notification_sender_idToPr
   lastfm_username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushTokenUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  banner_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   Comment?: Prisma.CommentUncheckedUpdateManyWithoutProfileNestedInput
   CommentLike?: Prisma.CommentLikeUncheckedUpdateManyWithoutProfileNestedInput
   Follow_Follow_followed_idToProfile?: Prisma.FollowUncheckedUpdateManyWithoutProfile_Follow_followed_idToProfileNestedInput
@@ -1644,6 +1688,7 @@ export type ProfileUpdateWithoutNotification_Notification_user_idToProfileInput 
   lastfm_username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushTokenUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  banner_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   Comment?: Prisma.CommentUpdateManyWithoutProfileNestedInput
   CommentLike?: Prisma.CommentLikeUpdateManyWithoutProfileNestedInput
   Follow_Follow_followed_idToProfile?: Prisma.FollowUpdateManyWithoutProfile_Follow_followed_idToProfileNestedInput
@@ -1676,6 +1721,7 @@ export type ProfileUncheckedUpdateWithoutNotification_Notification_user_idToProf
   lastfm_username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushTokenUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  banner_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   Comment?: Prisma.CommentUncheckedUpdateManyWithoutProfileNestedInput
   CommentLike?: Prisma.CommentLikeUncheckedUpdateManyWithoutProfileNestedInput
   Follow_Follow_followed_idToProfile?: Prisma.FollowUncheckedUpdateManyWithoutProfile_Follow_followed_idToProfileNestedInput
@@ -1706,6 +1752,7 @@ export type ProfileCreateWithoutRatingInput = {
   lastfm_username?: string | null
   pushToken?: string | null
   pushTokenUpdatedAt?: Date | string | null
+  banner_url?: string | null
   Comment?: Prisma.CommentCreateNestedManyWithoutProfileInput
   CommentLike?: Prisma.CommentLikeCreateNestedManyWithoutProfileInput
   Follow_Follow_followed_idToProfile?: Prisma.FollowCreateNestedManyWithoutProfile_Follow_followed_idToProfileInput
@@ -1738,6 +1785,7 @@ export type ProfileUncheckedCreateWithoutRatingInput = {
   lastfm_username?: string | null
   pushToken?: string | null
   pushTokenUpdatedAt?: Date | string | null
+  banner_url?: string | null
   Comment?: Prisma.CommentUncheckedCreateNestedManyWithoutProfileInput
   CommentLike?: Prisma.CommentLikeUncheckedCreateNestedManyWithoutProfileInput
   Follow_Follow_followed_idToProfile?: Prisma.FollowUncheckedCreateNestedManyWithoutProfile_Follow_followed_idToProfileInput
@@ -1784,6 +1832,7 @@ export type ProfileUpdateWithoutRatingInput = {
   lastfm_username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushTokenUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  banner_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   Comment?: Prisma.CommentUpdateManyWithoutProfileNestedInput
   CommentLike?: Prisma.CommentLikeUpdateManyWithoutProfileNestedInput
   Follow_Follow_followed_idToProfile?: Prisma.FollowUpdateManyWithoutProfile_Follow_followed_idToProfileNestedInput
@@ -1816,6 +1865,7 @@ export type ProfileUncheckedUpdateWithoutRatingInput = {
   lastfm_username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushTokenUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  banner_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   Comment?: Prisma.CommentUncheckedUpdateManyWithoutProfileNestedInput
   CommentLike?: Prisma.CommentLikeUncheckedUpdateManyWithoutProfileNestedInput
   Follow_Follow_followed_idToProfile?: Prisma.FollowUncheckedUpdateManyWithoutProfile_Follow_followed_idToProfileNestedInput
@@ -1846,6 +1896,7 @@ export type ProfileCreateWithoutWishlistInput = {
   lastfm_username?: string | null
   pushToken?: string | null
   pushTokenUpdatedAt?: Date | string | null
+  banner_url?: string | null
   Comment?: Prisma.CommentCreateNestedManyWithoutProfileInput
   CommentLike?: Prisma.CommentLikeCreateNestedManyWithoutProfileInput
   Follow_Follow_followed_idToProfile?: Prisma.FollowCreateNestedManyWithoutProfile_Follow_followed_idToProfileInput
@@ -1878,6 +1929,7 @@ export type ProfileUncheckedCreateWithoutWishlistInput = {
   lastfm_username?: string | null
   pushToken?: string | null
   pushTokenUpdatedAt?: Date | string | null
+  banner_url?: string | null
   Comment?: Prisma.CommentUncheckedCreateNestedManyWithoutProfileInput
   CommentLike?: Prisma.CommentLikeUncheckedCreateNestedManyWithoutProfileInput
   Follow_Follow_followed_idToProfile?: Prisma.FollowUncheckedCreateNestedManyWithoutProfile_Follow_followed_idToProfileInput
@@ -1924,6 +1976,7 @@ export type ProfileUpdateWithoutWishlistInput = {
   lastfm_username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushTokenUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  banner_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   Comment?: Prisma.CommentUpdateManyWithoutProfileNestedInput
   CommentLike?: Prisma.CommentLikeUpdateManyWithoutProfileNestedInput
   Follow_Follow_followed_idToProfile?: Prisma.FollowUpdateManyWithoutProfile_Follow_followed_idToProfileNestedInput
@@ -1956,6 +2009,7 @@ export type ProfileUncheckedUpdateWithoutWishlistInput = {
   lastfm_username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushTokenUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  banner_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   Comment?: Prisma.CommentUncheckedUpdateManyWithoutProfileNestedInput
   CommentLike?: Prisma.CommentLikeUncheckedUpdateManyWithoutProfileNestedInput
   Follow_Follow_followed_idToProfile?: Prisma.FollowUncheckedUpdateManyWithoutProfile_Follow_followed_idToProfileNestedInput
@@ -1986,6 +2040,7 @@ export type ProfileCreateWithoutUserInput = {
   lastfm_username?: string | null
   pushToken?: string | null
   pushTokenUpdatedAt?: Date | string | null
+  banner_url?: string | null
   Comment?: Prisma.CommentCreateNestedManyWithoutProfileInput
   CommentLike?: Prisma.CommentLikeCreateNestedManyWithoutProfileInput
   Follow_Follow_followed_idToProfile?: Prisma.FollowCreateNestedManyWithoutProfile_Follow_followed_idToProfileInput
@@ -2017,6 +2072,7 @@ export type ProfileUncheckedCreateWithoutUserInput = {
   lastfm_username?: string | null
   pushToken?: string | null
   pushTokenUpdatedAt?: Date | string | null
+  banner_url?: string | null
   Comment?: Prisma.CommentUncheckedCreateNestedManyWithoutProfileInput
   CommentLike?: Prisma.CommentLikeUncheckedCreateNestedManyWithoutProfileInput
   Follow_Follow_followed_idToProfile?: Prisma.FollowUncheckedCreateNestedManyWithoutProfile_Follow_followed_idToProfileInput
@@ -2064,6 +2120,7 @@ export type ProfileUpdateWithoutUserInput = {
   lastfm_username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushTokenUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  banner_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   Comment?: Prisma.CommentUpdateManyWithoutProfileNestedInput
   CommentLike?: Prisma.CommentLikeUpdateManyWithoutProfileNestedInput
   Follow_Follow_followed_idToProfile?: Prisma.FollowUpdateManyWithoutProfile_Follow_followed_idToProfileNestedInput
@@ -2095,6 +2152,7 @@ export type ProfileUncheckedUpdateWithoutUserInput = {
   lastfm_username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushTokenUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  banner_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   Comment?: Prisma.CommentUncheckedUpdateManyWithoutProfileNestedInput
   CommentLike?: Prisma.CommentLikeUncheckedUpdateManyWithoutProfileNestedInput
   Follow_Follow_followed_idToProfile?: Prisma.FollowUncheckedUpdateManyWithoutProfile_Follow_followed_idToProfileNestedInput
@@ -2126,6 +2184,7 @@ export type ProfileCreateWithoutCommentLikeInput = {
   lastfm_username?: string | null
   pushToken?: string | null
   pushTokenUpdatedAt?: Date | string | null
+  banner_url?: string | null
   Comment?: Prisma.CommentCreateNestedManyWithoutProfileInput
   Follow_Follow_followed_idToProfile?: Prisma.FollowCreateNestedManyWithoutProfile_Follow_followed_idToProfileInput
   Follow_Follow_follower_idToProfile?: Prisma.FollowCreateNestedManyWithoutProfile_Follow_follower_idToProfileInput
@@ -2158,6 +2217,7 @@ export type ProfileUncheckedCreateWithoutCommentLikeInput = {
   lastfm_username?: string | null
   pushToken?: string | null
   pushTokenUpdatedAt?: Date | string | null
+  banner_url?: string | null
   Comment?: Prisma.CommentUncheckedCreateNestedManyWithoutProfileInput
   Follow_Follow_followed_idToProfile?: Prisma.FollowUncheckedCreateNestedManyWithoutProfile_Follow_followed_idToProfileInput
   Follow_Follow_follower_idToProfile?: Prisma.FollowUncheckedCreateNestedManyWithoutProfile_Follow_follower_idToProfileInput
@@ -2204,6 +2264,7 @@ export type ProfileUpdateWithoutCommentLikeInput = {
   lastfm_username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushTokenUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  banner_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   Comment?: Prisma.CommentUpdateManyWithoutProfileNestedInput
   Follow_Follow_followed_idToProfile?: Prisma.FollowUpdateManyWithoutProfile_Follow_followed_idToProfileNestedInput
   Follow_Follow_follower_idToProfile?: Prisma.FollowUpdateManyWithoutProfile_Follow_follower_idToProfileNestedInput
@@ -2236,6 +2297,7 @@ export type ProfileUncheckedUpdateWithoutCommentLikeInput = {
   lastfm_username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pushTokenUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  banner_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   Comment?: Prisma.CommentUncheckedUpdateManyWithoutProfileNestedInput
   Follow_Follow_followed_idToProfile?: Prisma.FollowUncheckedUpdateManyWithoutProfile_Follow_followed_idToProfileNestedInput
   Follow_Follow_follower_idToProfile?: Prisma.FollowUncheckedUpdateManyWithoutProfile_Follow_follower_idToProfileNestedInput
@@ -2370,6 +2432,7 @@ export type ProfileSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   lastfm_username?: boolean
   pushToken?: boolean
   pushTokenUpdatedAt?: boolean
+  banner_url?: boolean
   Comment?: boolean | Prisma.Profile$CommentArgs<ExtArgs>
   CommentLike?: boolean | Prisma.Profile$CommentLikeArgs<ExtArgs>
   Follow_Follow_followed_idToProfile?: boolean | Prisma.Profile$Follow_Follow_followed_idToProfileArgs<ExtArgs>
@@ -2404,6 +2467,7 @@ export type ProfileSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   lastfm_username?: boolean
   pushToken?: boolean
   pushTokenUpdatedAt?: boolean
+  banner_url?: boolean
   User?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["profile"]>
 
@@ -2428,6 +2492,7 @@ export type ProfileSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   lastfm_username?: boolean
   pushToken?: boolean
   pushTokenUpdatedAt?: boolean
+  banner_url?: boolean
   User?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["profile"]>
 
@@ -2452,9 +2517,10 @@ export type ProfileSelectScalar = {
   lastfm_username?: boolean
   pushToken?: boolean
   pushTokenUpdatedAt?: boolean
+  banner_url?: boolean
 }
 
-export type ProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "username" | "name" | "lowername" | "bio" | "pronouns" | "site" | "color" | "created_at" | "public" | "favorites" | "verified" | "avatar_url" | "albuns" | "artists" | "location" | "lyrics" | "lastfm_username" | "pushToken" | "pushTokenUpdatedAt", ExtArgs["result"]["profile"]>
+export type ProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "username" | "name" | "lowername" | "bio" | "pronouns" | "site" | "color" | "created_at" | "public" | "favorites" | "verified" | "avatar_url" | "albuns" | "artists" | "location" | "lyrics" | "lastfm_username" | "pushToken" | "pushTokenUpdatedAt" | "banner_url", ExtArgs["result"]["profile"]>
 export type ProfileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   Comment?: boolean | Prisma.Profile$CommentArgs<ExtArgs>
   CommentLike?: boolean | Prisma.Profile$CommentLikeArgs<ExtArgs>
@@ -2510,6 +2576,7 @@ export type $ProfilePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     lastfm_username: string | null
     pushToken: string | null
     pushTokenUpdatedAt: Date | null
+    banner_url: string | null
   }, ExtArgs["result"]["profile"]>
   composites: {}
 }
@@ -2963,6 +3030,7 @@ export interface ProfileFieldRefs {
   readonly lastfm_username: Prisma.FieldRef<"Profile", 'String'>
   readonly pushToken: Prisma.FieldRef<"Profile", 'String'>
   readonly pushTokenUpdatedAt: Prisma.FieldRef<"Profile", 'DateTime'>
+  readonly banner_url: Prisma.FieldRef<"Profile", 'String'>
 }
     
 

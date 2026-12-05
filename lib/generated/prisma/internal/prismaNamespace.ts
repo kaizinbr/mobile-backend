@@ -400,7 +400,8 @@ export const ModelName = {
   Wishlist: 'Wishlist',
   Legacy_Account: 'Legacy_Account',
   User: 'User',
-  CommentLike: 'CommentLike'
+  CommentLike: 'CommentLike',
+  AccountToUser: 'AccountToUser'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -416,7 +417,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "comment" | "follow" | "like" | "notification" | "profile" | "rating" | "tokenOTP" | "verificationToken" | "playing_with_neon" | "temp_users_import" | "account" | "session" | "verification" | "wishlist" | "legacy_Account" | "user" | "commentLike"
+    modelProps: "comment" | "follow" | "like" | "notification" | "profile" | "rating" | "tokenOTP" | "verificationToken" | "playing_with_neon" | "temp_users_import" | "account" | "session" | "verification" | "wishlist" | "legacy_Account" | "user" | "commentLike" | "accountToUser"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1678,6 +1679,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    AccountToUser: {
+      payload: Prisma.$AccountToUserPayload<ExtArgs>
+      fields: Prisma.AccountToUserFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AccountToUserFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountToUserPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AccountToUserFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountToUserPayload>
+        }
+        findFirst: {
+          args: Prisma.AccountToUserFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountToUserPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AccountToUserFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountToUserPayload>
+        }
+        findMany: {
+          args: Prisma.AccountToUserFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountToUserPayload>[]
+        }
+        create: {
+          args: Prisma.AccountToUserCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountToUserPayload>
+        }
+        createMany: {
+          args: Prisma.AccountToUserCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AccountToUserCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountToUserPayload>[]
+        }
+        delete: {
+          args: Prisma.AccountToUserDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountToUserPayload>
+        }
+        update: {
+          args: Prisma.AccountToUserUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountToUserPayload>
+        }
+        deleteMany: {
+          args: Prisma.AccountToUserDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AccountToUserUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AccountToUserUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountToUserPayload>[]
+        }
+        upsert: {
+          args: Prisma.AccountToUserUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountToUserPayload>
+        }
+        aggregate: {
+          args: Prisma.AccountToUserAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAccountToUser>
+        }
+        groupBy: {
+          args: Prisma.AccountToUserGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AccountToUserGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AccountToUserCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AccountToUserCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1784,7 +1859,8 @@ export const ProfileScalarFieldEnum = {
   lyrics: 'lyrics',
   lastfm_username: 'lastfm_username',
   pushToken: 'pushToken',
-  pushTokenUpdatedAt: 'pushTokenUpdatedAt'
+  pushTokenUpdatedAt: 'pushTokenUpdatedAt',
+  banner_url: 'banner_url'
 } as const
 
 export type ProfileScalarFieldEnum = (typeof ProfileScalarFieldEnum)[keyof typeof ProfileScalarFieldEnum]
@@ -1953,6 +2029,14 @@ export const CommentLikeScalarFieldEnum = {
 } as const
 
 export type CommentLikeScalarFieldEnum = (typeof CommentLikeScalarFieldEnum)[keyof typeof CommentLikeScalarFieldEnum]
+
+
+export const AccountToUserScalarFieldEnum = {
+  A: 'A',
+  B: 'B'
+} as const
+
+export type AccountToUserScalarFieldEnum = (typeof AccountToUserScalarFieldEnum)[keyof typeof AccountToUserScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -2211,6 +2295,7 @@ export type GlobalOmitConfig = {
   legacy_Account?: Prisma.Legacy_AccountOmit
   user?: Prisma.UserOmit
   commentLike?: Prisma.CommentLikeOmit
+  accountToUser?: Prisma.AccountToUserOmit
 }
 
 /* Types for Logging */

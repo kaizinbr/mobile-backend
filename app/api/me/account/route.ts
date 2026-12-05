@@ -25,13 +25,6 @@ export async function GET(
             where: { userId: session?.user?.id },
         });
 
-        if (!account || account.length === 0) {
-            return NextResponse.json(
-                { error: "account not found" },
-                { status: 404 }
-            );
-        }
-
         return NextResponse.json(account, { status: 200 });
     } catch (err) {
         console.error("fetch error", err);

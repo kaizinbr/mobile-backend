@@ -15,11 +15,6 @@ export const auth = betterAuth({
     database: prismaAdapter(prisma, {
         provider: "postgresql",
     }),
-    user: {
-        changeEmail: {
-            enabled: true,
-        }
-    },
     emailAndPassword: {
         enabled: true,
         sendResetPassword: async ({ user, url, token }, request) => {
@@ -56,7 +51,7 @@ export const auth = betterAuth({
     account: {
         accountLinking: {
             enabled: true,
-            trustedProviders: ["google", "github", "email-password"], // or async (request) => ["google", "github"]
+            trustedProviders: ["google", "github", "email-password"],
             allowDifferentEmails: false,
         },
     },

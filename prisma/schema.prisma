@@ -79,7 +79,7 @@ model Profile {
   public                                       Boolean        @default(false)
   favorites                                    Json           @default("[{\"albuns\": [], \"artists\": []}]")
   verified                                     Boolean        @default(false)
-  avatar_url                                   String         @default("https://zf4goehfa7fevldb.public.blob.vercel-storage.com/default.jpg")
+  avatar_url                                   String         @default("https://zf4goehfa7fevldb.public.blob.vercel-storage.com/avatar/default")
   albuns                                       Json           @default("[]")
   artists                                      Json           @default("[]")
   location                                     String?
@@ -87,6 +87,7 @@ model Profile {
   lastfm_username                              String?
   pushToken                                    String?
   pushTokenUpdatedAt                           DateTime?      @db.Timestamptz(6)
+  banner_url                                   String?
   Comment                                      Comment[]
   CommentLike                                  CommentLike[]
   Follow_Follow_followed_idToProfile           Follow[]       @relation("Follow_followed_idToProfile")
@@ -153,19 +154,21 @@ model temp_users_import {
 }
 
 model Account {
-  userId                String    @db.Uuid
-  accountId             String    @id(map: "ba_account_pk")
+  userId                String          @db.Uuid
+  accountId             String          @id(map: "ba_account_pk")
   providerId            String
   accessToken           String?
   refreshToken          String?
   idToken               String?
-  accessTokenExpiresAt  DateTime? @db.Timestamptz(6)
-  refreshTokenExpiresAt DateTime? @db.Timestamptz(6)
+  accessTokenExpiresAt  DateTime?       @db.Timestamptz(6)
+  refreshTokenExpiresAt DateTime?       @db.Timestamptz(6)
   password              String?
-  createdAt             DateTime  @default(now()) @db.Timestamptz(6)
-  updatedAt             DateTime  @default(now()) @db.Timestamptz(6)
-  id                    String    @unique(map: "Account_id_key") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  createdAt             DateTime        @default(now()) @db.Timestamptz(6)
+  updatedAt             DateTime        @default(now()) @db.Timestamptz(6)
+  id                    String          @unique(map: "Account_id_key") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   scope                 String?
+  AccountToUser         AccountToUser[]
+  User                  User            @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
   @@index([userId], map: "ba_account_userid_idx")
   @@map("account")
@@ -242,6 +245,8 @@ model User {
   updatedAt           DateTime         @default(now()) @map("updated_at") @db.Timestamptz(6)
   Legacy_Account      Legacy_Account[]
   Profile             Profile?
+  AccountToUser       AccountToUser[]
+  accounts            Account[]
   sessions            Session[]
 
   @@map("User")
@@ -257,4 +262,15 @@ model CommentLike {
 
   @@unique([userId, commentId], map: "comment_likes_user_comment_unique")
   @@index([commentId], map: "comment_likes_commentId_idx")
+}
+
+model AccountToUser {
+  A       String
+  B       String  @db.Uuid
+  account Account @relation(fields: [A], references: [accountId], onDelete: Cascade)
+  User    User    @relation(fields: [B], references: [id], onDelete: Cascade)
+
+  @@id([A, B], map: "_AccountToUser_AB_pkey")
+  @@index([B], map: "_AccountToUser_B_index")
+  @@map("_AccountToUser")
 }
