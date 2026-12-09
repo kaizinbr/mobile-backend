@@ -49,47 +49,34 @@ export async function getSongMeta(
     return null; // No matching song found
 }
 
-export async function GET(
-    request: Request,
-) {
+export async function GET(request: Request) {
     const cookieStore = await cookies();
     const hasCookie = cookieStore.has("spotify_token");
     // let token = hasCookie
     //     ? cookieStore.get("spotify_token")!.value
     //     : await getAccessToken();
 
-    const token = await getToken();
+    const token =
+        "eyJ0eXAiOiJKV1QiLCJhbGciOiJFUzI1NiIsImtpZCI6IkxUMlpEWlNYTlEifQ.eyJpc3MiOiI1SUtQUDJJRUNRIiwiaWF0IjoxNzk2MTY0Mzc4LCJleHAiOjE4MDIyMTIzNzgsInJvb3RfaHR0cHNfb3JpZ2luIjpbImFwcGxlLmNvbSJdfQ.ekuJ6cTGrigoHUbbwszi-zjNX4JeDeo0IsnssxdZswQrhJxo2qU99LeEc0sudJVMGwLPAGzvJArtUeD-450Npw"; // await getToken();
     console.log("Token:", token);
 
-    return NextResponse.json({ message: "Token fetched successfully", token });
-    // try {
-    //     const response = await axios.get(
-    //         `https://api.spotify.com/v1/artists/${id}`,
-    //         {
-    //             headers: {
-    //                 Authorization: `Bearer ${token}`,
-    //             },
-    //         },
-    //     );
+    const songMeta: URLMeta = {
+        storefront: "br",
+        urlType: "artists",
+        id: "1504424880",
+    };
 
-    //     console.log(response.data);
 
-    //     if (response.data.status === 429) {
-    //         // Lógica para lidar com o erro 429 (Too Many Requests)
-    //         console.error("Too many requests, retrying after 2 seconds...");
-    //         await new Promise((resolve) => setTimeout(resolve, 2000));
-    //         token = await getAccessToken(); // Atualiza o token
-    //         return GET(request, { params });
-    //     }
+    // return NextResponse.json({ message: "Token fetched successfully", token, result });
+    try {
+    const result = await getSongMeta(songMeta, token);
 
-    //     const infos = await getArtistLastfmInfo(response.data.name);
-
-    //     return NextResponse.json({ ...response.data, ...infos });
-    // } catch (error) {
-    //     console.error("Erro ao buscar álbum do Spotify:", error);
-    //     return NextResponse.json(
-    //         { error: "Erro ao buscar álbum do Spotify" },
-    //         { status: 500 },
-    //     );
-    // }
+        return NextResponse.json({ message: "Token fetched successfully", token, result });
+    } catch (error) {
+        console.error("Erro ao buscar álbum do Spotify:", error);
+        return NextResponse.json(
+            { error: "Erro ao buscar álbum do Spotify" },
+            { status: 500 },
+        );
+    }
 }
