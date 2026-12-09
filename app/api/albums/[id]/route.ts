@@ -18,6 +18,24 @@ export async function getAlbumLastfmInfo(artistName: string, albumName: string) 
     }
 }
 
+export async function getAMData(artistName: string, albumName: string) {
+    console.log("Fetching AM data for artist:", artistName, "and album:", albumName);
+    try {
+        const lastfmResponse = await axios.get(
+            `https://am-data.vercel.app/search/albums?query=${encodeURIComponent(albumName + " " + artistName)}`,
+        );
+
+        // console.log("AM data response:", lastfmResponse.data);
+
+        return {
+            am: lastfmResponse.data.albums[0] || null,
+        };
+    } catch (error) {
+        console.error("Error fetching AM data:", error);
+        return null;
+    }
+}
+
 export async function GET(
     request: Request,
     { params }: { params: Promise<{ id: string }> }
@@ -43,16 +61,14 @@ export async function GET(
 
         const infos = await getAlbumLastfmInfo(response.data.artists[0].name, response.data.name);
 
-
-        console.log(infos);
+        // const am = await getAMData(response.data.artists[0].name, response.data.name);
+        
 
         if (response.data.status === 429) {
             console.error("Too many requests, retrying after 2 seconds...");
             await new Promise((resolve) => setTimeout(resolve, 2000));
             token = await getAccessToken(); // Atualiza o token
             return GET(request, { params });
-            
-
         }
 
         return NextResponse.json({...response.data, ...infos});
