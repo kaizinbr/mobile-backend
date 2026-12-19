@@ -3,36 +3,9 @@ import { customAlphabet } from "nanoid";
 import axios from "axios";
 import { cookies } from "next/headers";
 import { Vibrant } from "node-vibrant/node";
-
-const getAccessToken = async () => {
-    const authorization = Buffer.from(
-        `${process.env.SPOTIFY_CLIENT_ID ?? ""}:${
-            process.env.SPOTIFY_CLIENT_SECRET ?? ""
-        }`,
-    ).toString("base64");
-    const data = new URLSearchParams();
-    data.append("grant_type", "client_credentials");
-
-    const response = await axios.post(
-        "https://accounts.spotify.com/api/token",
-        data,
-        {
-            headers: {
-                Authorization: `Basic ${authorization}`,
-                "Content-Type": "application/x-www-form-urlencoded",
-            },
-        },
-    );
-    // console.log(response.data);
-
-    (await cookies()).set("spotify_token", response.data.access_token, {
-        path: "/",
-        maxAge: 3600,
-        sameSite: "lax",
-    });
-
-    return response.data.access_token;
-};
+import { getPalette, getPaletteSync } from "colorthief";
+import { getAccessToken } from "@/app/api/artists/[id]/infos/route";
+import { selectAlbumColor, selectBackgroundColor } from "@/lib/workWithColors";
 
 export async function GET(request: Request) {
     const cookieStore = await cookies();
@@ -56,41 +29,50 @@ export async function GET(request: Request) {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         playlistRaw.data.tracks.items.map(async (item: any) => {
             try {
-                const palette = await Vibrant.from(
-                    item.track.album.images[2].url,
-                ).getPalette();
-            // console.log("Extracted palette for", item.track.album.name, ":", palette);
+                const url = item.track.album.images[0].url;
+                const imageResponse = await fetch(url);
 
-            const darkVibrant = palette.DarkVibrant?.hex || "#1B3955";
-            const lightVibrant = palette.LightVibrant?.hex || "#A8B8C4";
-            const titleTextColor = palette.Vibrant?.titleTextColor || "#FFFFFF";
+                if (!imageResponse.ok) {
+                    throw new Error(
+                        `Falha ao baixar a imagem: ${imageResponse.status}`,
+                    );
+                }
 
-            return {
-                title: item.track.album.name,
-                artist: item.track.album.artists[0].name,
-                src:
-                    item.track.album.images[0]?.url,
-                darkVibrant: darkVibrant,
-                lightVibrant: lightVibrant,
-                textColor:
-                    titleTextColor === "#FFFFFF" ? "text-white" : "text-black",
-                album_id: item.track.album.id,
-            };
-        } catch (error) {
-            console.error("Error extracting colors:", error);
-            return {
-                title: item.track.album.name,
-                artist: item.track.album.artists[0].name,
-                src:
-                    item.track.album.images[1]?.url ||
-                    item.track.album.images[0]?.url,
-                darkVibrant: "#1B3955",
-                lightVibrant: "#A8B8C4",
-                textColor: "text-white",
-                album_id: item.track.album.id,
-            };
-        }
-    }));
+                const imageBuffer = Buffer.from(
+                    await imageResponse.arrayBuffer(),
+                );
+                const palette = await getPalette(imageBuffer, { quality: 10 });
+                const bestColors = selectBackgroundColor(palette!);
+
+                // console.log("Extracted colors for album:", item.track.album.name, bestColors);
+
+                return {
+                    title: item.track.album.name,
+                    artist: item.track.album.artists[0].name,
+                    src: item.track.album.images[0]?.url,
+                    color: bestColors.background,
+                    textColor:
+                        bestColors.textColor === "#FFFFFF"
+                            ? "#ffffff"
+                            : "#000000",
+                    album_id: item.track.album.id,
+                };
+            } catch (error) {
+                console.error("Error extracting colors:", error);
+                return {
+                    title: item.track.album.name,
+                    artist: item.track.album.artists[0].name,
+                    src:
+                        item.track.album.images[1]?.url ||
+                        item.track.album.images[0]?.url,
+                    darkVibrant: "#1B3955",
+                    lightVibrant: "#A8B8C4",
+                    textColor: "text-white",
+                    album_id: item.track.album.id,
+                };
+            }
+        }),
+    );
 
     // console.log("Response with color extraction promises:", response);
 
