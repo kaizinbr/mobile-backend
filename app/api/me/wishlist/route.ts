@@ -3,10 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { headers } from "next/headers";
 import { auth } from "@/auth";
 
-export async function GET(
-    request: Request,
-    { params }: { params: Promise<{ id: string }> },
-) {
+export async function GET() {
        const session = await auth.api.getSession({
         headers: await headers()
     })
